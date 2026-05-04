@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilities – Loving Homes Dog Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="favicon.svg" />
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --brown:       #7a5c3e;
+      --brown-dark:  #5c3d1e;
+      --brown-light: #a0785a;
+      --cream:       #fdf3e7;
+      --peach:       #f5dcc8;
+      --green:       #4a7c59;
+      --green-light: #d6eadc;
+      --gold:        #c98f2a;
+      --text-dark:   #2e1a0e;
+      --text-mid:    #5a3e28;
+      --white:       #ffffff;
+      --nav-height:  72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--brown-dark);
+      height: var(--nav-height);
+      display: flex; align-items: center;
+      padding: 0 2rem; gap: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+    .logo-wrap {
+      display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0;
+    }
+    .logo-wrap svg { width: 42px; height: 42px; fill: var(--cream); }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: var(--cream); white-space: nowrap;
+    }
+    .top-links {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .top-links a { color: #d9c4a8; font-size: .8rem; font-weight: 600; letter-spacing: .04em; transition: color .2s; }
+    .top-links a:hover { color: var(--white); }
+    .btn-contact {
+      background: var(--gold); color: var(--white) !important;
+      padding: .3rem .8rem; border-radius: 4px; font-weight: 700 !important;
+    }
+    .btn-contact:hover { background: #b07820 !important; }
+    nav {
+      display: flex; align-items: center;
+      border-left: 2px solid rgba(255,255,255,.15);
+      padding-left: 1.5rem;
+    }
+    nav a {
+      color: #e8d8c4; font-size: .88rem; font-weight: 700;
+      padding: 0 1rem; border-right: 1px solid rgba(255,255,255,.15);
+      letter-spacing: .04em; transition: color .2s; white-space: nowrap;
+    }
+    nav a:last-child { border-right: none; }
+    nav a:hover, nav a.active { color: var(--white); }
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; background: none; border: none; cursor: pointer;
+      margin-left: auto; padding: 6px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: all .3s; }
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--brown-dark);
+      position: absolute; top: var(--nav-height); left: 0; right: 0;
+      padding: 1rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    }
+    .mobile-nav a { color: #e8d8c4; padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.1); font-weight: 700; }
+    .mobile-nav.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 320px; background: var(--peach); overflow: hidden;
+    }
+    .hero-text {
+      padding: 3rem 3rem 3rem 3.5rem;
+      display: flex; flex-direction: column; justify-content: center; z-index: 2;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--brown-dark); line-height: 1.15; margin-bottom: .6rem;
+    }
+    .hero-text h1 span { color: var(--gold); }
+    .hero-text p { color: var(--text-mid); font-size: .97rem; max-width: 460px; }
+    .hero-image { position: relative; overflow: hidden; }
+    .hero-image > div, .hero-image > img {
+      width: 100%; height: 100%; min-height: 280px;
+      object-fit: cover;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 80px;
+      background: var(--peach);
+      clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 1;
+    }
+
+    /* ── MAIN FACILITIES LIST ── */
+    .facilities-section {
+      background: var(--peach);
+      padding: 3rem 2rem 4rem;
+    }
+    .facilities-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 2.5rem;
+    }
+
+    /* each facility row: image | title + description */
+    .facility-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .facility-row.visible { opacity: 1; transform: translateY(0); }
+
+    .facility-img {
+      width: 160px; height: 120px;
+      border-radius: 10px;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    }
+    .facility-img img,
+    .facility-img .img-ph {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .img-ph {
+      background: linear-gradient(160deg, #b8d8e8 0%, #88b8c8 42%, #7aaa6e 42%, #4e8a50 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .facility-content { display: flex; flex-direction: column; gap: .55rem; }
+    .facility-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--brown-dark);
+      background: var(--white);
+      padding: .55rem 1.1rem;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    }
+    .facility-desc {
+      background: var(--white);
+      padding: .7rem 1.1rem;
+      border-radius: 6px;
+      font-size: .92rem;
+      color: var(--text-mid);
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+      line-height: 1.65;
+    }
+
+    /* ── OTHER AMENITIES CARD ── */
+    .other-amenities {
+      background: var(--green-light);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.2rem;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.09);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .55s ease .2s, transform .55s ease .2s;
+    }
+    .other-amenities.visible { opacity: 1; transform: translateY(0); }
+
+    .other-amenities h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--brown-dark);
+      margin-bottom: .7rem;
+    }
+    .amenity-list {
+      display: flex; flex-direction: column; gap: .45rem;
+    }
+    .amenity-item {
+      background: var(--white);
+      padding: .5rem 1rem;
+      border-radius: 6px;
+      font-size: .88rem; font-weight: 700;
+      color: var(--text-mid);
+      box-shadow: 0 2px 6px rgba(0,0,0,.06);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .amenity-item::before {
+      content: '🐾'; font-size: .8rem;
+    }
+
+    .other-img {
+      width: 160px; height: 180px;
+      border-radius: 10px; overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    }
+    .other-img img,
+    .other-img .img-ph { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark); color: #c9b49a;
+      padding: 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: .6rem; }
+    .footer-logo svg { width: 34px; height: 34px; fill: var(--cream); }
+    .footer-logo span { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.1rem; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: #c9b49a; font-size: .85rem; font-weight: 600; transition: color .2s; }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-social { display: flex; gap: .8rem; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream); font-size: .85rem; font-weight: 800;
+      transition: background .2s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,.25); }
+    .footer-bottom {
+      width: 100%; text-align: center; font-size: .78rem; opacity: .6;
+      margin-top: .5rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: .8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav, .top-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { height: 220px; }
+      .hero-image::before { display: none; }
+      .hero-text { padding: 2rem 1.5rem; }
+      .facility-row { grid-template-columns: 110px 1fr; gap: 1rem; }
+      .facility-img { width: 110px; height: 88px; }
+      .other-amenities { grid-template-columns: 1fr; }
+      .other-img { width: 100%; height: 160px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .facility-row { grid-template-columns: 1fr; }
+      .facility-img { width: 100%; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header role="banner">
+    <a href="index.html" class="logo-wrap" aria-label="Loving Homes Home">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8"  ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8"  ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+      <span class="logo-text">Loving Homes</span>
+    </a>
+
+    <div class="top-links">
+      <a href="tel:+85212345678">📞 +852 1234 5678</a>
+      <a href="contact.html" class="btn-contact">Book Now</a>
+    </div>
+
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html">About Us</a>
+      <a href="facilities.html" class="active">Facilities</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">About Us</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="packages.html">Packages</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <main>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero" aria-label="Facilities introduction">
+      <div class="hero-text">
+        <h1>Top-Notch Facilities<br/>for <span>Happy Tails</span></h1>
+        <p>
+          Every corner of Loving Homes has been designed with your dog's
+          comfort, safety, and happiness in mind. Explore our world-class
+          facilities crafted to give your pet the very best experience.
+        </p>
+      </div>
+      <div class="hero-image" role="img" aria-label="Dog being groomed at Loving Homes">
+        <!-- Replace this div with: <img src="images/facilities-hero.jpg" alt="Dog at Loving Homes facilities" /> -->
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/073/751/255/small/young-woman-pets-happy-dog-in-animal-shelter-free-photo.jpg" alt="Dog at Loving Homes facilities" />
+      </div>
+    </section>
+
+    <!-- ══ FACILITIES LIST ══ -->
+    <section class="facilities-section" aria-labelledby="facilities-heading">
+      <h2 id="facilities-heading" style="
+        font-family:'Playfair Display',serif;
+        font-size:clamp(1.3rem,2.5vw,1.8rem);
+        color:var(--brown-dark);
+        max-width:1100px; margin:0 auto 2rem;
+        padding: 0 0 1rem;
+        border-bottom: 2px solid var(--brown-light);">
+        Our Facilities
+      </h2>
+
+      <div class="facilities-inner">
+
+        <!-- 1. Grooming Parlour & Spa -->
+        <article class="facility-row" aria-label="Grooming Parlour and Spa">
+          <div class="facility-img">
+            <!-- Replace .img-ph div with: <img src="images/grooming.jpg" alt="Grooming Parlour and Spa" /> -->
+            <div class="img-ph">✂️</div>
+          </div>
+          <div class="facility-content">
+            <h3 class="facility-name">Grooming Parlour &amp; Spa</h3>
+            <p class="facility-desc">
+              Treat your dog to a luxury grooming experience at our fully equipped parlour and spa.
+              Our professional groomers provide baths, haircuts, nail trims, and spa treatments
+              tailored to each breed, leaving your pet looking and feeling their very best.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Premium Rooms -->
+        <article class="facility-row" aria-label="Premium Rooms with Underfloor Heating, Cooling and TV">
+          <div class="facility-img">
+            <!-- Replace .img-ph div with: <img src="images/rooms.jpg" alt="Premium Room" /> -->
+            <div class="img-ph">🛏️</div>
+          </div>
+          <div class="facility-content">
+            <h3 class="facility-name">Premium Rooms – Underfloor Heating/Cooling &amp; TV</h3>
+            <p class="facility-desc">
+              Our premium rooms are designed for maximum comfort, featuring underfloor
+              heating and cooling systems to maintain the perfect temperature year-round.
+              Each room includes a TV to keep your dog entertained and relaxed throughout
+              their stay, providing a true home-away-from-home experience.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Chauffeur Collect & Return -->
+        <article class="facility-row" aria-label="Chauffeur Collect and Return Service">
+          <div class="facility-img">
+            <!-- Replace .img-ph div with: <img src="images/chauffeur.jpg" alt="Chauffeur service" /> -->
+            <div class="img-ph">🚗</div>
+          </div>
+          <div class="facility-content">
+            <h3 class="facility-name">Chauffeur Collect &amp; Return</h3>
+            <p class="facility-desc">
+              We make drop-off and pick-up effortless with our dedicated chauffeur service.
+              Our trained drivers will collect your dog from your home and return them safely
+              after their stay, ensuring a stress-free experience for both you and your pet.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Secure Outdoor Paddocks + Other Amenities side card -->
+        <article class="facility-row" aria-label="Secure Outdoor Paddocks">
+          <div class="facility-img">
+            <!-- Replace .img-ph div with: <img src="images/paddocks.jpg" alt="Secure Outdoor Paddocks" /> -->
+            <div class="img-ph">🌿</div>
+          </div>
+          <div class="facility-content">
+            <h3 class="facility-name">Secure Outdoor Paddocks</h3>
+            <p class="facility-desc">
+              Our fully enclosed outdoor paddocks give dogs the freedom to run, explore, and
+              socialise safely. Built with premium fencing and monitored at all times, the
+              paddocks are the perfect space for dogs to enjoy fresh air and exercise
+              throughout the day.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. 24-Hour Vet Services -->
+        <article class="facility-row" aria-label="24-Hour Veterinary Services">
+          <div class="facility-img">
+            <!-- Replace .img-ph div with: <img src="images/vet.jpg" alt="24-Hour Vet Services" /> -->
+            <div class="img-ph">🏥</div>
+          </div>
+          <div class="facility-content">
+            <h3 class="facility-name">24-Hour On-Call Veterinary Services</h3>
+            <p class="facility-desc">
+              Your dog's health and wellbeing is our top priority. We have qualified
+              veterinary professionals on call around the clock, ensuring that any health
+              concerns are addressed immediately with expert care and attention, giving
+              you complete peace of mind during your dog's stay.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. Additional Facilities (green card) -->
+        <div class="other-amenities" aria-labelledby="other-heading">
+          <div>
+            <h3 id="other-heading">Additional Facilities</h3>
+            <div class="amenity-list" role="list">
+              <div class="amenity-item" role="listitem">Pet Watch</div>
+              <div class="amenity-item" role="listitem">Woodland Walks</div>
+              <div class="amenity-item" role="listitem">Private Grass Areas</div>
+              <div class="amenity-item" role="listitem">Indoor Play Barn</div>
+            </div>
+          </div>
+          <div class="other-img">
+            <!-- Replace .img-ph div with: <img src="images/additional.jpg" alt="Additional Facilities" /> -->
+            <img src="https://images.unsplash.com/photo-1554456854-55a089fd4cb2?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZG9nJTIwZ3Jhc3N8ZW58MHx8MHx8fDA%3D" alt="Additional Facilities" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer role="contentinfo">
+    <div class="footer-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8"  ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8"  ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+      <span>Loving Homes</span>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">About Us</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <div class="footer-social" aria-label="Social media links">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">&#9839;</a>
+      <a href="#" aria-label="Twitter / X">𝕏</a>
+    </div>
+
+    <p class="footer-bottom">
+      &copy; 2025 Loving Homes Dog Hotel, Hong Kong. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    // ── Mobile Nav Toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+
+    // ── Scroll Fade-Up for facility rows ──
+    const fadeEls = document.querySelectorAll('.facility-row, .other-amenities');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          // stagger each row slightly
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

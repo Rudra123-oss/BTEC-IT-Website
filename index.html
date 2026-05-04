@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loving Homes – A Premier Dog Hotel in Hong Kong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --brown:       #7a5c3e;
+      --brown-dark:  #5c3d1e;
+      --brown-light: #a0785a;
+      --cream:       #fdf3e7;
+      --peach:       #f5dcc8;
+      --green:       #4a7c59;
+      --green-light: #6aab78;
+      --gold:        #c98f2a;
+      --text-dark:   #2e1a0e;
+      --text-mid:    #5a3e28;
+      --white:       #ffffff;
+      --nav-height:  72px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ── HEADER / NAV ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--brown-dark);
+      height: var(--nav-height);
+      display: flex; align-items: center;
+      padding: 0 2rem;
+      gap: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    /* paw logo */
+    .logo-wrap {
+      display: flex; align-items: center; gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .logo-wrap svg { width: 42px; height: 42px; fill: var(--cream); }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    /* top-right mini links */
+    .top-links {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .top-links a {
+      color: #d9c4a8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .top-links a:hover { color: var(--white); }
+
+    .btn-contact {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+    }
+    .btn-contact:hover { background: #b07820 !important; }
+
+    /* main nav */
+    nav {
+      display: flex; align-items: center; gap: 0;
+      border-left: 2px solid rgba(255,255,255,0.15);
+      padding-left: 1.5rem;
+    }
+    nav a {
+      color: #e8d8c4;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0 1rem;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      letter-spacing: .04em;
+      transition: color .2s;
+      white-space: nowrap;
+    }
+    nav a:last-child { border-right: none; }
+    nav a:hover, nav a.active { color: var(--white); }
+
+    /* mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      margin-left: auto; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--cream); border-radius: 2px;
+      transition: all .3s;
+    }
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--brown-dark);
+      position: absolute; top: var(--nav-height); left: 0; right: 0;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    }
+    .mobile-nav a {
+      color: #e8d8c4; padding: .6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      font-weight: 700; font-size: .95rem;
+    }
+    .mobile-nav.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      background: var(--peach);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-text {
+      padding: 3.5rem 3rem 3.5rem 3.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+      z-index: 2;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--brown-dark);
+      line-height: 1.15;
+      margin-bottom: .6rem;
+    }
+    .hero-text h1 span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .hero-text p {
+      color: var(--text-mid);
+      font-size: .95rem;
+      max-width: 480px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+    .btn-primary   { background: var(--brown-dark); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--brown-dark); border: 2px solid var(--brown); }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    /* diagonal cut on hero image */
+    .hero-image::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 80px;
+      background: var(--peach);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      z-index: 1;
+    }
+
+    /* ── TAGLINE BANNER ── */
+    .tagline-banner {
+      background: var(--brown-dark);
+      color: var(--cream);
+      text-align: center;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .tagline-banner svg { width: 28px; height: 28px; fill: var(--cream); flex-shrink: 0; }
+    .tagline-banner span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: .06em;
+    }
+
+    /* ── PHOTO GALLERY STRIP ── */
+    .gallery-section {
+      background: var(--peach);
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .section-label {
+      text-transform: uppercase;
+      font-size: .78rem;
+      letter-spacing: .14em;
+      color: var(--brown-light);
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--brown-dark);
+      margin-bottom: 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto 2rem;
+    }
+    .polaroid {
+      background: var(--white);
+      padding: 10px 10px 36px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.15);
+      border-radius: 4px;
+      transform: rotate(var(--r, -2deg));
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .polaroid:nth-child(2) { --r: 1.5deg; }
+    .polaroid:nth-child(3) { --r: -1deg; }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 12px 32px rgba(0,0,0,.22);
+      z-index: 2;
+    }
+    .polaroid img {
+      width: 100%; aspect-ratio: 1;
+      object-fit: cover; border-radius: 2px;
+    }
+    .polaroid-caption {
+      margin-top: 8px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-align: center;
+    }
+
+    /* placeholder images using gradients */
+    .img-placeholder {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 2px;
+      background: linear-gradient(160deg, #b8d8e8 0%, #88b8c8 40%, #7aaa6e 40%, #4e8a50 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::after {
+      content: '';
+      position: absolute; right: 18%; top: 20%;
+      width: 28%; aspect-ratio: 1;
+      background: radial-gradient(circle, #fff 60%, rgba(255,255,255,0) 100%);
+      border-radius: 50%;
+    }
+
+    /* ── ABOUT TAGLINE BUTTON ── */
+    .cta-strip {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid var(--brown);
+      border-radius: 50px;
+      padding: .85rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .cta-strip svg { width: 32px; height: 32px; fill: var(--brown); flex-shrink: 0; }
+    .cta-strip span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--brown-dark);
+      flex: 1; text-align: center;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about-section {
+      background: var(--cream);
+      padding: 4rem 2rem;
+    }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--brown-dark);
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      color: var(--text-mid);
+      margin-bottom: 1rem;
+      font-size: .97rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 1.2rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--gold);
+    }
+    .stat-card .lbl { font-size: .82rem; font-weight: 600; opacity: .85; margin-top: .2rem; }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap .main-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.18);
+    }
+    .about-badge {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--gold);
+      color: var(--white);
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      font-weight: 800; font-size: .75rem;
+      line-height: 1.3;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .about-badge span { font-size: 1.2rem; }
+
+    /* ── FAQ SECTION ── */
+    .faq-section {
+      background: var(--peach);
+      padding: 4rem 2rem;
+      scroll-margin-top: calc(var(--nav-height) + 12px);
+    }
+    .faq-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .faq-intro {
+      max-width: 760px;
+      margin: 0 auto 1.75rem;
+      text-align: center;
+      color: var(--text-mid);
+      font-size: .98rem;
+    }
+    .faq-toolbar {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto 1.25rem;
+      max-width: 980px;
+    }
+    .faq-search {
+      flex: 1 1 260px;
+      min-width: 220px;
+      border: 2px solid rgba(92, 61, 30, 0.22);
+      background: var(--white);
+      border-radius: 999px;
+      padding: .65rem .95rem;
+      font: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .faq-search:focus {
+      border-color: rgba(74, 124, 89, 0.55);
+      box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.18);
+    }
+    .faq-actions {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .faq-btn {
+      border: 2px solid rgba(92, 61, 30, 0.22);
+      background: var(--white);
+      color: var(--brown-dark);
+      border-radius: 999px;
+      padding: .55rem .95rem;
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, border-color .2s, background .2s;
+    }
+    .faq-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+      border-color: rgba(92, 61, 30, 0.35);
+    }
+    .faq-btn:active { transform: translateY(0); }
+    .faq-accordion {
+      display: grid;
+      gap: .85rem;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 2px solid rgba(92, 61, 30, 0.18);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    .faq-item[hidden] { display: none !important; }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 800;
+      color: var(--brown-dark);
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-q {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .faq-badge {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(201, 143, 42, 0.18);
+      color: var(--brown-dark);
+      font-weight: 900;
+      font-size: .85rem;
+    }
+    .faq-chevron {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(74, 124, 89, 0.14);
+      color: var(--green);
+      transition: transform .25s ease, background .2s;
+    }
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      background: rgba(74, 124, 89, 0.22);
+    }
+    .faq-a {
+      padding: 0 1.1rem 1.05rem 1.1rem;
+      color: var(--text-mid);
+      font-size: .96rem;
+      border-top: 1px solid rgba(92, 61, 30, 0.12);
+    }
+    .faq-a p + p { margin-top: .75rem; }
+    .faq-muted {
+      margin-top: .85rem;
+      font-size: .88rem;
+      color: rgba(46, 26, 14, 0.72);
+    }
+    .faq-empty {
+      display: none;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      border-radius: 14px;
+      border: 2px dashed rgba(92, 61, 30, 0.22);
+      background: rgba(255,255,255,0.55);
+      color: var(--text-mid);
+      font-weight: 700;
+    }
+    .faq-empty.is-visible { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark);
+      color: #c9b49a;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .footer-logo svg { width: 34px; height: 34px; fill: var(--cream); }
+    .footer-logo span {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream); font-size: 1.1rem;
+    }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: #c9b49a; font-size: .85rem; font-weight: 600; transition: color .2s; }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-social { display: flex; gap: .8rem; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream); font-size: .85rem; font-weight: 800;
+      transition: background .2s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,.25); }
+    .footer-bottom {
+      width: 100%;
+      text-align: center;
+      font-size: .78rem;
+      opacity: .6;
+      margin-top: .5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: .8rem;
+    }
+
+    /* ── PAW SVG INLINE ── */
+    /* used in logo & banner */
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav, .top-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { height: 260px; }
+      .hero-image::before { display: none; }
+      .hero-text { padding: 2.5rem 1.5rem; }
+
+      .gallery-grid { grid-template-columns: repeat(3,1fr); gap: .8rem; }
+      .polaroid { padding: 6px 6px 28px; }
+
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-badge { width: 80px; height: 80px; font-size: .68rem; }
+
+      footer { flex-direction: column; text-align: center; }
+
+      .faq-item summary { align-items: flex-start; }
+      .faq-chevron { margin-top: 2px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; max-width: 260px; }
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header role="banner">
+    <a href="index.html" class="logo-wrap" aria-label="Loving Homes Home">
+      <!-- paw SVG -->
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+      <span class="logo-text">Loving Homes</span>
+    </a>
+
+    <!-- top right links (phone + contact btn) -->
+    <div class="top-links">
+      <a href="tel:+85212345678">📞 +852 1234 5678</a>
+      <a href="contact.html" class="btn-contact">Book Now</a>
+    </div>
+
+    <!-- main nav -->
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="active">About Us</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="packages.html">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <!-- hamburger -->
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- mobile nav -->
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">About Us</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="packages.html">Packages</a>
+    <a href="#faq">FAQ</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <main>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero" aria-label="Welcome section">
+      <div class="hero-text fade-up">
+        <h1>Welcome to<br /><span>Loving Homes</span></h1>
+        <p class="hero-subtitle">A Premier Dog Hotel in Hong Kong</p>
+        <p>
+          At Loving Homes, we believe every dog deserves a luxurious, safe, and nurturing
+          home away from home. Our expert team provides attentive care, premium facilities,
+          and tailored packages to suit every dog's individual needs.
+        </p>
+        <div class="hero-ctas">
+          <a href="packages.html" class="btn btn-primary">View Packages</a>
+          <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- Hero image placeholder (replace src with real photo) -->
+      <div class="hero-image" role="img" aria-label="Happy golden retriever at Loving Homes">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/069/288/124/small/playful-dog-running-through-a-vibrant-garden-filled-with-colorful-tulips-and-hyacinths-in-bloom-photo.jpg" alt="Happy dog at Loving Homes" />
+      </div>
+    </section>
+
+    <!-- ══ TAGLINE BANNER ══ -->
+    <div class="tagline-banner" role="complementary">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+      <span>Your Dog's Home Away From Home</span>
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+    </div>
+
+    <!-- ══ PHOTO GALLERY ══ -->
+    <section class="gallery-section fade-up" aria-labelledby="gallery-heading">
+      <p class="section-label">Life at Loving Homes</p>
+      <h2 class="section-title" id="gallery-heading">Where Tails Never Stop Wagging</h2>
+
+      <div class="gallery-grid" role="list">
+
+        <article class="polaroid" role="listitem">
+          <img src="https://www.shutterstock.com/image-photo/dogs-having-fun-together-while-600nw-2336499557.jpg" alt="Description of photo" />
+          <p class="polaroid-caption">Outdoor Paddock Fun</p>
+        </article>
+
+        <article class="polaroid" role="listitem">
+          <img src="https://cdn.shopify.com/s/files/1/0086/6320/3921/files/shutterstock_1141813637_1.jpg?v=1576077369" alt="Description of photo" />
+          <p class="polaroid-caption">Grooming & Spa</p>
+        </article>
+
+        <article class="polaroid" role="listitem">
+          <img src="https://www.dogfriendlyco.com/cdn/shop/files/PremiumOrthopedicMemoryFoamDogBed_GreyBoucle_Product_03_a27198e8-b147-4574-a23d-bc7395cc028c.webp?v=1772182603&width=1445" alt="Description of photo" />
+          <p class="polaroid-caption">Premium Room Comfort</p>
+        </article>
+
+      </div>
+
+      <!-- CTA strip at bottom of gallery -->
+      <div class="cta-strip" role="complementary">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="50" cy="72" rx="22" ry="18"/>
+          <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+          <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+          <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+          <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+        </svg>
+        <span>Explore Our Premium Packages</span>
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="50" cy="72" rx="22" ry="18"/>
+          <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+          <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+          <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+          <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT US ══ -->
+    <section class="about-section fade-up" aria-labelledby="about-heading">
+      <div class="about-inner">
+
+        <div class="about-text">
+          <p class="section-label">About Us</p>
+          <h2 id="about-heading">Passionate Care for Your Furry Family Members</h2>
+          <p>
+            Founded in Hong Kong with a love for dogs, Loving Homes was built on a simple
+            belief: every dog deserves the very best care while their owners are away.
+            Our dedicated team of trained professionals ensures your pet is treated like
+            royalty — with warmth, expertise, and genuine affection.
+          </p>
+          <p>
+            We offer a range of premium facilities and tailored packages to meet the unique
+            needs of each dog, from puppies to seniors. Whether it's a single day stay or
+            an extended holiday, your dog will thrive in our safe, stimulating environment.
+          </p>
+          <div class="about-stats" role="list" aria-label="Our achievements">
+            <div class="stat-card" role="listitem">
+              <div class="num">500+</div>
+              <div class="lbl">Happy Dogs Hosted</div>
+            </div>
+            <div class="stat-card" role="listitem">
+              <div class="num">24/7</div>
+              <div class="lbl">Veterinary Support</div>
+            </div>
+            <div class="stat-card" role="listitem">
+              <div class="num">10+</div>
+              <div class="lbl">Unique Facilities</div>
+            </div>
+            <div class="stat-card" role="listitem">
+              <div class="num">5★</div>
+              <div class="lbl">Client Satisfaction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image-wrap">
+          <!-- Replace src with a real dog hotel photo -->
+          <div style="
+            width:100%; aspect-ratio:4/3; border-radius:14px;
+            box-shadow:0 8px 30px rgba(0,0,0,.18);
+            background:linear-gradient(135deg,#f9e4c8 0%,#e8c99a 50%,#c9a46a 100%);
+            display:flex; align-items:center; justify-content:center;
+            font-size:6rem;" role="img" aria-label="Dog relaxing at Loving Homes">
+            🐾
+          </div>
+          <div class="about-badge" aria-label="Established 2015">
+            <span>Est.</span>2015<br/>HK's Finest
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq-section fade-up" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-inner">
+        <p class="section-label">Questions</p>
+        <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+        <p class="faq-intro">
+          Quick answers about bookings, vaccinations, what to pack, and how we keep your dog comfortable.
+          Use the search box to filter questions, or expand any answer below.
+        </p>
+
+        <div class="faq-toolbar">
+          <label class="visually-hidden" for="faqSearch">Search FAQs</label>
+          <input
+            id="faqSearch"
+            class="faq-search"
+            type="search"
+            inputmode="search"
+            autocomplete="off"
+            placeholder="Search FAQs (e.g., vaccine, food, pickup)…"
+            aria-controls="faqAccordion"
+          />
+
+          <div class="faq-actions" role="group" aria-label="FAQ controls">
+            <button type="button" class="faq-btn" id="faqExpandAll">Expand all</button>
+            <button type="button" class="faq-btn" id="faqCollapseAll">Collapse all</button>
+          </div>
+        </div>
+
+        <div id="faqEmpty" class="faq-empty" role="status" aria-live="polite">
+          No matching questions. Try a shorter keyword, or clear the search box.
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion" data-faq-accordion>
+          <details class="faq-item" data-faq-item>
+            <summary>
+              <span class="faq-q">
+                <span class="faq-badge" aria-hidden="true">Q</span>
+                <span>How do I book a stay at Loving Homes?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-a">
+              <p>
+                You can book through our Contact page, by phone, or by email. We’ll confirm availability,
+                discuss your dog’s routine, and recommend the best package.
+              </p>
+              <p class="faq-muted">
+                Tip: weekends and holidays fill up quickly—booking early helps secure your preferred dates.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item>
+            <summary>
+              <span class="faq-q">
+                <span class="faq-badge" aria-hidden="true">Q</span>
+                <span>What vaccinations and health records are required?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-a">
+              <p>
+                Most dogs need up-to-date core vaccinations and parasite prevention, plus any records your vet recommends.
+                If you’re unsure, send us your vaccination card and we’ll confirm what’s needed before check-in.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item>
+            <summary>
+              <span class="faq-q">
+                <span class="faq-badge" aria-hidden="true">Q</span>
+                <span>Can you feed my dog’s regular food and medications?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-a">
+              <p>
+                Yes—bringing your dog’s usual food helps prevent tummy upsets. We can also administer medications
+                according to your written instructions and vet guidance.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item>
+            <summary>
+              <span class="faq-q">
+                <span class="faq-badge" aria-hidden="true">Q</span>
+                <span>What should I pack for my dog’s stay?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-a">
+              <p>
+                Common items include food (portioned if possible), leash, any medications, a familiar blanket or toy,
+                and your emergency contact details.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item>
+            <summary>
+              <span class="faq-q">
+                <span class="faq-badge" aria-hidden="true">Q</span>
+                <span>How do pickups and drop-offs work?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="faq-a">
+              <p>
+                We’ll share available time windows and check-in steps when you book. If you need a special arrangement,
+                tell us in advance and we’ll do our best to accommodate.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer role="contentinfo">
+    <div class="footer-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="50" cy="72" rx="22" ry="18"/>
+        <ellipse cx="26" cy="52" rx="10" ry="13" transform="rotate(-15 26 52)"/>
+        <ellipse cx="74" cy="52" rx="10" ry="13" transform="rotate(15 74 52)"/>
+        <ellipse cx="38" cy="36" rx="8" ry="11" transform="rotate(-10 38 36)"/>
+        <ellipse cx="62" cy="36" rx="8" ry="11" transform="rotate(10 62 36)"/>
+      </svg>
+      <span>Loving Homes</span>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">About Us</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="packages.html">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <div class="footer-social" aria-label="Social media links">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">&#9839;</a>
+      <a href="#" aria-label="Twitter / X">𝕏</a>
+    </div>
+
+    <p class="footer-bottom">
+      &copy; 2025 Loving Homes Dog Hotel, Hong Kong. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    // ── Mobile Nav Toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+
+    // Close mobile nav after clicking a same-page anchor (e.g., FAQ)
+    mobileNav?.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+
+    // ── Scroll Fade-Up ──
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => io.observe(el));
+
+    // Hero text animates immediately
+    document.querySelector('.hero .fade-up')?.classList.add('visible');
+
+    // ── FAQ (interactive accordion + search) ──
+    (function initFaq() {
+      const root = document.querySelector('[data-faq-accordion]');
+      if (!root) return;
+
+      const items = Array.from(root.querySelectorAll('[data-faq-item]'));
+      const search = document.getElementById('faqSearch');
+      const empty = document.getElementById('faqEmpty');
+      const btnExpand = document.getElementById('faqExpandAll');
+      const btnCollapse = document.getElementById('faqCollapseAll');
+
+      function itemText(detailsEl) {
+        return detailsEl.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+      }
+
+      function setExpanded(detailsEl, open) {
+        detailsEl.open = Boolean(open);
+      }
+
+      function syncAria(detailsEl) {
+        const summary = detailsEl.querySelector('summary');
+        if (!summary) return;
+        summary.setAttribute('aria-expanded', detailsEl.open ? 'true' : 'false');
+      }
+
+      function applyFilter(q) {
+        const query = (q || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        for (const d of items) {
+          const match = !query || itemText(d).includes(query);
+          d.hidden = !match;
+          if (!match) setExpanded(d, false);
+          if (match) visibleCount++;
+        }
+
+        empty?.classList.toggle('is-visible', visibleCount === 0);
+      }
+
+      // Initial ARIA + filter state
+      items.forEach((d) => syncAria(d));
+      applyFilter('');
+
+      // Keep aria-expanded in sync when user toggles a <details>
+      root.addEventListener('toggle', (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLDetailsElement)) return;
+        if (!t.matches('[data-faq-item]')) return;
+        syncAria(t);
+      }, true);
+
+      search?.addEventListener('input', () => applyFilter(search.value));
+
+      btnExpand?.addEventListener('click', () => {
+        for (const d of items) {
+          if (!d.hidden) setExpanded(d, true);
+        }
+      });
+
+      btnCollapse?.addEventListener('click', () => {
+        for (const d of items) setExpanded(d, false);
+      });
+    })();
+  </script>
+</body>
+</html>
